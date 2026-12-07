@@ -226,22 +226,22 @@ static const int tvpe[6][2] = { {0,1}, {1,2}, {2,0}, {3,0}, {3,1}, {3,2} };
 static const int EleSiz[ LplMax ] = {0,2,3,4,4,5,6,8,3,6,9,10,14,18,27,1};
 
 // For each kind of element: GMF keyword strings
-static const char *EleNam[ LplMax ] = {
-   "Vertices        ",
-   "Edges           ",
-   "Triangles       ",
-   "Quadrilaterals  ",
-   "Tetrahedra      ",
-   "Pyramids        ",
-   "Prisms          ",
-   "Hexahedra       ",
-   "EdgesP2         ",
-   "TrianglesP2     ",
-   "QuadrilateralsQ2",
-   "TetrahedraP2    ",
-   "PyramidsP2      ",
-   "PrismsP2        ",
-   "HexahedraQ2     " };
+static const char EleNam[ LplMax ][17] = {
+   "Vertices        \0",
+   "Edges           \0",
+   "Triangles       \0",
+   "Quadrilaterals  \0",
+   "Tetrahedra      \0",
+   "Pyramids        \0",
+   "Prisms          \0",
+   "Hexahedra       \0",
+   "EdgesP2         \0",
+   "TrianglesP2     \0",
+   "QuadrilateralsQ2\0",
+   "TetrahedraP2    \0",
+   "PyramidsP2      \0",
+   "PrismsP2        \0",
+   "HexahedraQ2     \0" };
 
 // For each kind of element: low vertex degree and highest vertex degree
 static const int MaxDegVec[ LplMax ][2] = {
