@@ -691,7 +691,7 @@ float LaunchParallel(int64_t ParIdx, int TypIdx1, int TypIdx2,
 
       acc /= (float)(par->NmbSmlBlk * typ1->NmbGrp) / (float)WrkPerGrp;
    }
-   else if( (TypIdx2 > 0 || TypIdx2 == DUMMY_DEPENDENCY) && par->DynSch )
+   else if( (TypIdx2 > 0 && par->DynSch) || TypIdx2 == DUMMY_DEPENDENCY )
    {
       // Launch small WP with dynamic scheduling
 
@@ -3562,11 +3562,11 @@ LplSct *MeshRenumbering(int64_t ParIdx, int NmbGrn,
    int      RenEleTyp[ LplMax ], RenVerTyp, idx, ngb, col, MinIdx, siz;
    int      NmbBnd, *BndLst;
    int64_t  LibParIdx;
-   double   *TmpCrd, MinCrd, MinDis, MidCrd[3], VerDis;
+   double   *TmpCrd, MinCrd, MinDis, MidCrd[3]={0}, VerDis;
    LplSct   *msh;
    va_list  VarArg;
    char     *SchStr[4] = {"Hilbert", "Z-curve", "random", "initial"};
-   int      grn, *NewGrn, *ColTab, CurCol, CurGrn;
+   int      grn, *NewGrn, *ColTab=NULL, CurCol, CurGrn;
    int      NmbCol, (*ColPar)[3], (*VerGrnPar)[4];
    ParSct   *par = (ParSct *)ParIdx;
 

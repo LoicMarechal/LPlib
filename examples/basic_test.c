@@ -29,7 +29,7 @@
 /* Defines                                                                    */
 /*----------------------------------------------------------------------------*/
 
-#define size 100000000
+#define size 1000000000
 
 
 /*----------------------------------------------------------------------------*/
@@ -114,6 +114,9 @@ int main(int ArgCnt, char **ArgVec)
         exit(1);
     }
 
+    SetExtendedAttributes(LibParIdx, StaticScheduling);
+    //SetExtendedAttributes(LibParIdx, SetSmallBlock, 64);
+
     /* Setup a new data type: provide the instanciation number
        and the size of the vector. The procedure return 0 for a failure
        and a data type index otherwise. This new index must be provided
@@ -137,7 +140,7 @@ int main(int ArgCnt, char **ArgVec)
        The return value is 0 is something went wrong
        or an acceleration factor otherwise */
 
-    if(!(acc = LaunchParallel(LibParIdx, TypIdx, 0, (void *)AddVec, (void *)&arg)))
+    if(!(acc = LaunchParallel(LibParIdx, TypIdx, DUMMY_DEPENDENCY, (void *)AddVec, (void *)&arg)))
     {
         puts("Error while launching the parallel loop AddVec.");
         exit(1);

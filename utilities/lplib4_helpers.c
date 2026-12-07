@@ -308,9 +308,7 @@ int ParallelNeighbours( int NmbCpu, itg NmbEle, int EleTyp,
                         itg *EleTab, itg *UsrNgb, char *UsrVoy )
 {
    char     *FlgTab;
-   int      i, j, k, dec, NgbIdx, NmbTyp, TetTyp;
-   itg      *NgbTab;
-   int      tvpf[4][3] = { {1,2,3}, {2,0,3}, {3,0,1}, {0,2,1} };
+   int      i, dec, TetTyp;
    size_t   HshSiz, MshSiz;
    int64_t  LibIdx;
    ParSct   par[ MaxPth ];
