@@ -2,14 +2,14 @@
 
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
-/*                               LPlib V4.37                                  */
+/*                               LPlib V4.38                                  */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*   Description:       Handles threads, scheduling & dependencies            */
 /*   Author:            Loic MARECHAL                                         */
 /*   Creation date:     feb 25 2008                                           */
-/*   Last modification: oct 01 2026                                           */
+/*   Last modification: dec 07 2026                                           */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 
@@ -691,7 +691,7 @@ float LaunchParallel(int64_t ParIdx, int TypIdx1, int TypIdx2,
 
       acc /= (float)(par->NmbSmlBlk * typ1->NmbGrp) / (float)WrkPerGrp;
    }
-   else if( (TypIdx2 > 0) && par->DynSch )
+   else if( (TypIdx2 > 0 || TypIdx2 == DUMMY_DEPENDENCY) && par->DynSch )
    {
       // Launch small WP with dynamic scheduling
 
@@ -702,7 +702,7 @@ float LaunchParallel(int64_t ParIdx, int TypIdx1, int TypIdx2,
       par->prc = (void (*)(itg, itg, int, void *))prc;
       par->arg = PtrArg;
       par->typ1 = typ1;
-      par->typ2 = typ2 = &par->TypTab[ TypIdx2 ];
+      par->typ2 = typ2 = (TypIdx2 == DUMMY_DEPENDENCY) ? NULL : &par->TypTab[ TypIdx2 ];
       par->NexWrk = typ1->SmlWrkTab;
       par->BufCpt = 0;
       par->WrkCpt = 0;
@@ -1046,6 +1046,16 @@ static WrkSct *NexWrk(ParSct *par, int PthIdx)
 {
    PthSct *pth = &par->PthTab[ PthIdx ];
    WrkSct *wrk;
+
+   if(!par->typ2)
+   {
+      wrk = par->NexWrk;
+
+      if(wrk)
+         par->NexWrk = wrk->nex;
+
+      return(wrk);
+   }
 
    // Remove previous work's tags
    if(pth->wrk)

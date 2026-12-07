@@ -4,14 +4,14 @@
 
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
-/*                               LPlib V4.36                                  */
+/*                               LPlib V4.38                                  */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*   Description:       Handles threads, scheduling, pipelines & dependencies */
 /*   Author:            Loic MARECHAL                                         */
 /*   Creation date:     feb 25 2008                                           */
-/*   Last modification: jul 09 2026                                           */
+/*   Last modification: dec 07 2026                                           */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 
@@ -149,6 +149,7 @@ void     AtomicUnlock               (int64_t, int, int);
 /*----------------------------------------------------------------------------*/
 
 #define MaxPth 256
+#define DUMMY_DEPENDENCY -1
 
 enum ArgAtr {
    SetInterleavingFactor = 1,

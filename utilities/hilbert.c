@@ -2,14 +2,14 @@
 
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
-/*                               HILBERT V4.02                                */
+/*                               HILBERT V4.03                                */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /* Description:         renumber a .mesh(b) file through an SFC               */
 /* Author:              Loic MARECHAL                                         */
 /* Creation date:       mar 11 2010                                           */
-/* Last modification:   jul 10 2025                                           */
+/* Last modification:   nov 23 2026                                           */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 
@@ -1571,7 +1571,8 @@ void SetMatSlc(MshSct *msh)
 {
    char     *BytPtr;
    int      i, NmbEdg, *DegTab, VecCnt[6] = {0};
-   uint64_t cod, DegTot = 0, VecTot = 0;
+   float    pcg[6], deg[6];
+   uint64_t cod, DegTot = 0, VecTot = 0, VecDeg[6] = {0};
    VerSct   *ver;
    EleSct   *ele;
 
@@ -1600,20 +1601,27 @@ void SetMatSlc(MshSct *msh)
 
       ver->deg = cod;
       VecCnt[ cod ]++;
+      VecDeg[ cod ] += DegTab[i];
       DegTot += DegTab[i];
    }
 
    VecTot = 16 * VecCnt[1] + 32 * VecCnt[2] + 64 * VecCnt[3]
          + 128 * VecCnt[4] + 256 * VecCnt[5];
 
+   for(i=1;i<6;i++)
+   {
+      pcg[i] = 100. * (float)VecCnt[i] / (float)msh->NmbVer;
+      deg[i] = VecCnt[i] ? (float)(VecDeg[i]) / VecCnt[i] : 0.;
+   }
+
    puts("");
-   puts  ("vector |  %age  | number");
-   puts  ("----------------------------");
-   printf("   16  | %6.2f | %10d\n", (float)(100 * VecCnt[1]) / msh->NmbVer, VecCnt[1]);
-   printf("   32  | %6.2f | %10d\n", (float)(100 * VecCnt[2]) / msh->NmbVer, VecCnt[2]);
-   printf("   64  | %6.2f | %10d\n", (float)(100 * VecCnt[3]) / msh->NmbVer, VecCnt[3]);
-   printf("  128  | %6.2f | %10d\n", (float)(100 * VecCnt[4]) / msh->NmbVer, VecCnt[4]);
-   printf("  256  | %6.2f | %10d\n", (float)(100 * VecCnt[5]) / msh->NmbVer, VecCnt[5]);
+   puts  ("vector |  %age  |   number   | degree");
+   puts  ("-------------------------------------");
+   printf("   16  | %6.2f | %10d | %2.1f\n", pcg[1], VecCnt[1], deg[1]);
+   printf("   32  | %6.2f | %10d | %2.1f\n", pcg[2], VecCnt[2], deg[2]);
+   printf("   64  | %6.2f | %10d | %2.1f\n", pcg[3], VecCnt[3], deg[3]);
+   printf("  128  | %6.2f | %10d | %2.1f\n", pcg[4], VecCnt[4], deg[4]);
+   printf("  256  | %6.2f | %10d | %2.1f\n", pcg[5], VecCnt[5], deg[5]);
 
    puts("");
    printf("vector filling : %3.2f%%\n", (float)(100 * DegTot) / VecTot);

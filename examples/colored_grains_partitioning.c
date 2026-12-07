@@ -415,25 +415,25 @@ int main(int ArgCnt, char **ArgVec)
 
    // Set each tet and triangle ref with their grain index and save the mesh
    //LaunchColorGrains(msh.ParIdx, LplTri, SetTriRef, &msh);
-   LaunchColorGrains(msh.ParIdx, LplTet, SetTetRef, &msh);
-   LaunchColorGrainsMultiArg(msh.ParIdx, LplVer, ClrVer, 2, msh.VerDeg, msh.VerSol);
+   /*LaunchColorGrains(msh.ParIdx, LplTet, SetTetRef, &msh);
+   LaunchColorGrainsMultiArg(msh.ParIdx, LplVer, ClrVer, 2, msh.VerDeg, msh.VerSol);*/
    /*
    if(!(OutMsh = GmfOpenMesh("col.meshb", GmfWrite, ver, dim)))
    {
       puts("Cannot open the file col.meshb");
       exit(10);
    }
-*/
+
    GmfSetKwd(OutMsh, GmfVertices, msh.NmbVer);
    GmfSetBlock(OutMsh, GmfVertices, 1, msh.NmbVer, 0, NULL, NULL,
                GmfDoubleVec, 3, msh.VerCrd[1], msh.VerCrd[ msh.NmbVer ],
                GmfInt, &ref, &ref);
-               /*
+               
    GmfSetKwd(OutMsh, GmfTriangles, msh.NmbTri);
    GmfSetBlock(OutMsh, GmfTriangles, 1, msh.NmbTri, 0, NULL, NULL,
                GmfIntVec, 3, msh.TriTab[1], msh.TriTab[ msh.NmbTri ],
                GmfInt, &msh.TriRef[1], &msh.TriRef[ msh.NmbTri ]);
-*/
+
    GmfSetKwd(OutMsh, GmfTetrahedra, msh.NmbTet);
    GmfSetBlock(OutMsh, GmfTetrahedra, 1, msh.NmbTet, 0, NULL, NULL,
                GmfIntVec, 4, msh.TetTab[1], msh.TetTab[ msh.NmbTet ],
@@ -441,7 +441,7 @@ int main(int ArgCnt, char **ArgVec)
 
    GmfCloseMesh(OutMsh);
 
-   /*
+
    if(!(OutMsh = GmfOpenMesh("/tmp/col.solb", GmfWrite, ver, dim)))
    {
       puts("Cannot open the file /tmp/col.solb");
@@ -455,7 +455,7 @@ int main(int ArgCnt, char **ArgVec)
                GmfDouble, &msh.VerSol[1], &msh.VerSol[ msh.NmbVer ]);
    puts("2");
    GmfCloseMesh(OutMsh);*/
-   exit(0);
+   //exit(0);
 
 
 
